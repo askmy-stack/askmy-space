@@ -54,7 +54,7 @@
   --fs-body-lg: 1.125rem;
   --fs-body: 1rem;
   --fs-caption: 0.875rem;
-  --fs-label: 0.6875rem;
+  --fs-label: 0.75rem;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -202,6 +202,25 @@ svg {
   line-height: 1.5;
   letter-spacing: -0.005em;
   color: var(--fg-muted);
+}
+
+/* Accent / ghost button labels — beat .t-caption muted color (CTA contrast fix) */
+.btn-accent-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--bg);
+}
+
+.btn-ghost-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--fg);
 }
 
 /* Section / meta labels — body voice, quiet tracking */

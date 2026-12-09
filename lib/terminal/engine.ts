@@ -91,7 +91,7 @@ export function greet(ctx: ExecCtx): Line[] {
       mono("  help       see what's available"),
       mono("  projects   browse shipped work"),
       mono("  whoami     the short version"),
-      muted("or ask in plain english: 'recommend a project for fintech'"),
+      muted("or ask in plain english: 'recommend a project for supply chain'"),
     ];
   }
 
@@ -125,7 +125,7 @@ function helpResponse(): Response {
       divider,
       muted("natural language works too:"),
       muted("  'what projects show backend skills?'"),
-      muted("  'recommend a project for a fintech company'"),
+      muted("  'recommend a project for supply chain'"),
       muted("  'show me research work'"),
     ],
   };
@@ -216,6 +216,9 @@ const FILTER_ALIASES: Record<string, ProjectFilter> = {
   cortex: { keywords: ["cortex", "memory", "mcp"] },
   meridian: { keywords: ["meridian", "supply", "risk", "xgboost"] },
   supply: { keywords: ["supply", "risk", "meridian"] },
+  chain: { keywords: ["supply", "risk", "meridian"] },
+  fintech: { keywords: ["risk", "supply", "meridian", "shap"] },
+  finance: { keywords: ["risk", "supply", "meridian"] },
   risk: { keywords: ["risk", "supply", "meridian", "shap"] },
   eeg: { keywords: ["eeg", "seizure", "chb"] },
   seizure: { keywords: ["eeg", "seizure"] },

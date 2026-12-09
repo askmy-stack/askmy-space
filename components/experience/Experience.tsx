@@ -1,6 +1,61 @@
+"use client";
+
+import { useState } from "react";
 import { experience } from "@/content/experience";
 import { education } from "@/content/education";
 import AnimatedHeading from "@/components/ui/AnimatedHeading";
+
+const PREVIEW_BULLETS = 2;
+
+function ExperienceArticle({
+  job,
+}: {
+  job: (typeof experience)[number];
+}): JSX.Element {
+  const [expanded, setExpanded] = useState(false);
+  const hasMore = job.bullets.length > PREVIEW_BULLETS;
+  const visible = expanded ? job.bullets : job.bullets.slice(0, PREVIEW_BULLETS);
+
+  return (
+    <article
+      className="grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-10 md:grid-cols-12"
+    >
+      <div className="md:col-span-4">
+        <p className="t-label text-[var(--accent)]">{job.dates}</p>
+        <p className="t-caption mt-2">{job.location}</p>
+      </div>
+      <div className="md:col-span-8">
+        <h3 className="t-headline">{job.title}</h3>
+        <p className="t-body mt-2" style={{ color: "var(--fg)" }}>
+          {job.company}
+        </p>
+        <ul className="mt-6 space-y-3">
+          {visible.map((b, i) => (
+            <li key={i} className="t-body relative pl-5">
+              <span
+                className="absolute left-0 top-[0.7em] h-px w-2 bg-[var(--accent)]"
+                aria-hidden="true"
+              />
+              {b}
+            </li>
+          ))}
+        </ul>
+        {hasMore ? (
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="mt-4 t-caption text-[var(--accent)] transition-colors hover:text-[var(--fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            aria-expanded={expanded}
+          >
+            {expanded
+              ? "Show less"
+              : `Show ${job.bullets.length - PREVIEW_BULLETS} more`}
+          </button>
+        ) : null}
+      </div>
+    </article>
+  );
+}
 
 export default function Experience(): JSX.Element {
   return (
@@ -10,35 +65,13 @@ export default function Experience(): JSX.Element {
           Where I’ve shipped.
         </AnimatedHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-          <div className="md:col-span-12 space-y-14">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+          <div className="space-y-14 md:col-span-12">
             {experience.map((job) => (
-              <article
+              <ExperienceArticle
                 key={`${job.company}-${job.dates}`}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-10 border-t border-[var(--border)]"
-              >
-                <div className="md:col-span-4">
-                  <p className="t-label text-[var(--accent)]">{job.dates}</p>
-                  <p className="t-caption mt-2">{job.location}</p>
-                </div>
-                <div className="md:col-span-8">
-                  <h3 className="t-headline">{job.title}</h3>
-                  <p className="t-body mt-2" style={{ color: "var(--fg)" }}>
-                    {job.company}
-                  </p>
-                  <ul className="mt-6 space-y-3">
-                    {job.bullets.map((b, i) => (
-                      <li key={i} className="t-body pl-5 relative">
-                        <span
-                          className="absolute left-0 top-[0.7em] w-2 h-px bg-[var(--accent)]"
-                          aria-hidden="true"
-                        />
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+                job={job}
+              />
             ))}
           </div>
         </div>
@@ -49,7 +82,7 @@ export default function Experience(): JSX.Element {
             {education.map((ed) => (
               <article
                 key={`${ed.school}-${ed.dates}`}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-10 border-t border-[var(--border)]"
+                className="grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-10 md:grid-cols-12"
               >
                 <div className="md:col-span-4">
                   <p className="t-label text-[var(--accent)]">{ed.dates}</p>
@@ -63,9 +96,9 @@ export default function Experience(): JSX.Element {
                   {ed.details.length > 0 ? (
                     <ul className="mt-6 space-y-3">
                       {ed.details.map((d, i) => (
-                        <li key={i} className="t-body pl-5 relative">
+                        <li key={i} className="t-body relative pl-5">
                           <span
-                            className="absolute left-0 top-[0.7em] w-2 h-px bg-[var(--accent)]"
+                            className="absolute left-0 top-[0.7em] h-px w-2 bg-[var(--accent)]"
                             aria-hidden="true"
                           />
                           {d}

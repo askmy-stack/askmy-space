@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import SystemsDiagram from "./SystemsDiagram";
 import { riseInTransition } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { siteConfig } from "@/content/site";
 
 export default function Hero(): JSX.Element {
   const reduced = useReducedMotion();
@@ -32,7 +33,7 @@ export default function Hero(): JSX.Element {
         }}
       />
 
-      <div className="container-editorial relative z-10 w-full py-20 md:py-24">
+      <div className="container-editorial relative z-10 w-full py-24 md:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
           {/* Copy */}
           <div className="relative z-[3] max-w-xl">
@@ -48,6 +49,41 @@ export default function Hero(): JSX.Element {
               />
               Full Stack AI Engineer / Systems Builder
             </motion.p>
+
+            {/* Identity strip — personal presence without drowning the thesis */}
+            <motion.div
+              className="mt-6 flex items-center gap-3.5"
+              initial={reduced ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={riseInTransition(0.05)}
+            >
+              <div
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] t-brand tracking-[0.06em]"
+                aria-hidden="true"
+              >
+                {siteConfig.monogram}
+              </div>
+              <div className="min-w-0">
+                <p className="t-caption !text-[var(--fg)] font-medium">
+                  {siteConfig.name}
+                </p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 t-label">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--mono)] normal-case tracking-normal">
+                    <span
+                      className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--mono)]"
+                      aria-hidden="true"
+                    />
+                    {siteConfig.availability}
+                  </span>
+                  <span aria-hidden="true" className="text-[var(--muted)]">
+                    ·
+                  </span>
+                  <span className="normal-case tracking-normal">
+                    {siteConfig.location}
+                  </span>
+                </p>
+              </div>
+            </motion.div>
 
             <motion.h1
               id="heroHeading"
@@ -78,26 +114,26 @@ export default function Hero(): JSX.Element {
             </motion.p>
 
             <motion.div
-              className="mt-9 flex flex-wrap gap-3"
+              className="mt-9 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap"
               initial={reduced ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={riseInTransition(0.35)}
             >
               <a
                 href="/#work"
-                className="btn-lift inline-flex min-h-[52px] items-center justify-between gap-6 rounded-sm bg-[var(--accent)] px-5 py-3.5 t-caption font-semibold text-white transition-colors hover:bg-[#ff8f61] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+                className="btn-lift btn-accent-label inline-flex min-h-[52px] flex-1 items-center justify-between gap-6 rounded-sm bg-[var(--accent)] px-5 py-3.5 transition-colors hover:bg-[#ff8f61] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:flex-none"
               >
                 Explore selected work
-                <span aria-hidden="true" className="text-lg leading-none text-white">
+                <span aria-hidden="true" className="text-lg leading-none">
                   ↗
                 </span>
               </a>
               <a
                 href="/#contact"
-                className="btn-lift inline-flex min-h-[52px] items-center justify-between gap-6 rounded-sm border border-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.018)] px-5 py-3.5 t-caption font-semibold text-white transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+                className="btn-lift btn-ghost-label inline-flex min-h-[52px] flex-1 items-center justify-between gap-6 rounded-sm border border-[rgba(255,255,255,0.35)] bg-[rgba(255,255,255,0.018)] px-5 py-3.5 transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:flex-none"
               >
                 Start a conversation
-                <span aria-hidden="true" className="text-lg leading-none text-white">
+                <span aria-hidden="true" className="text-lg leading-none">
                   →
                 </span>
               </a>
