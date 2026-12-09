@@ -5,12 +5,20 @@ import Link from "next/link";
 import { useTerminal } from "@/hooks/useTerminal";
 import type { Line } from "@/lib/terminal/engine";
 
+const SUGGESTIONS = [
+  { label: "help", command: "help" },
+  { label: "projects", command: "projects" },
+  { label: "whoami", command: "whoami" },
+  { label: "supply chain", command: "recommend a project for supply chain" },
+] as const;
+
 /**
  * AboutTerminal — interactive portfolio terminal.
  *
  * Features:
  *   • Natural-language + structured commands routed through lib/terminal/engine
  *   • Session memory (first-visit greeting, last-section recall, command history)
+ *   • Suggestion chips for discoverability (prototype)
  *   • Easter eggs: sudo hire-me, unlock secret, matrix, coffee
  *   • Auto-scroll to section on `cd work`, `projects vision`, etc.
  *
@@ -22,6 +30,7 @@ export default function AboutTerminal(): JSX.Element {
     input,
     setInput,
     submit,
+    runCommand,
     historyPrev,
     historyNext,
   } = useTerminal();
@@ -29,7 +38,6 @@ export default function AboutTerminal(): JSX.Element {
   const inputRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll output to bottom on new entries
   useEffect(() => {
     const el = bodyRef.current;
     if (el) el.scrollTop = el.scrollHeight;
@@ -57,31 +65,45 @@ export default function AboutTerminal(): JSX.Element {
       role="presentation"
       style={{
         fontFamily: "var(--font-mono)",
-        fontSize: "0.75rem",
+        fontSize: "0.8125rem",
         lineHeight: 1.7,
       }}
     >
-      {/* Header bar — macOS traffic lights + path */}
-      <div className="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-[var(--border)] bg-[var(--bg-elevated)]">
-        <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "#FF5F57" }} />
-        <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "#FFBD2E" }} />
-        <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "#28CA41" }} />
-        <span className="ml-2 text-[0.6875rem] tracking-[0.08em] text-[var(--fg-muted)]">
+      <div className="flex items-center gap-1.5 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5">
+        <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#FF5F57" }} />
+        <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#FFBD2E" }} />
+        <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#28CA41" }} />
+        <span className="ml-2 text-[0.75rem] tracking-[0.08em] text-[var(--fg-muted)]">
           ~/abhinaysai — zsh
         </span>
       </div>
 
-      {/* Body */}
+      <div className="flex flex-wrap gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
+        {SUGGESTIONS.map((chip) => (
+          <button
+            key={chip.command}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              runCommand(chip.command);
+            }}
+            className="rounded-sm border border-[var(--border)] px-2.5 py-1 text-[0.75rem] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          >
+            {chip.label}
+          </button>
+        ))}
+      </div>
+
       <div
         ref={bodyRef}
-        className="px-[18px] py-4 h-[320px] overflow-y-auto scroll-smooth"
+        className="h-[340px] overflow-y-auto scroll-smooth px-[18px] py-4"
         style={{ scrollbarWidth: "thin" }}
       >
         {entries.map((entry) => (
           <div key={entry.id} className="mb-3">
             {entry.input !== null && (
               <div className="flex gap-1.5 text-[var(--fg-muted)]">
-                <span className="text-[var(--accent)] shrink-0">$</span>
+                <span className="shrink-0 text-[var(--accent)]">$</span>
                 <span className="text-[var(--fg)]">{entry.input}</span>
               </div>
             )}
@@ -91,9 +113,8 @@ export default function AboutTerminal(): JSX.Element {
           </div>
         ))}
 
-        {/* Active prompt */}
-        <div className="flex gap-1.5 items-center">
-          <span className="text-[var(--accent)] shrink-0">$</span>
+        <div className="flex items-center gap-1.5">
+          <span className="shrink-0 text-[var(--accent)]">$</span>
           <input
             ref={inputRef}
             type="text"
@@ -105,22 +126,21 @@ export default function AboutTerminal(): JSX.Element {
             autoCapitalize="off"
             autoCorrect="off"
             aria-label="Terminal input"
-            className="flex-1 bg-transparent outline-none text-[var(--fg)] caret-[var(--accent)] placeholder-[var(--fg-muted)]"
+            className="flex-1 bg-transparent text-[var(--fg)] caret-[var(--accent)] outline-none placeholder-[var(--fg-muted)] focus:outline-none focus:ring-0"
             placeholder="type 'help' or ask anything…"
-            style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem" }}
+            style={{ fontFamily: "var(--font-mono)", fontSize: "0.8125rem" }}
           />
           <span
-            className="w-[7px] h-[13px] bg-[var(--accent)] animate-pulse"
+            className="h-[13px] w-[7px] animate-pulse bg-[var(--accent)]"
             aria-hidden="true"
           />
         </div>
       </div>
 
-      {/* Identity footer */}
       <div
-        className="flex justify-between px-[18px] py-3 border-t border-[var(--border)] text-[var(--fg-muted)]"
+        className="flex justify-between border-t border-[var(--border)] px-[18px] py-3 text-[var(--fg-muted)]"
         style={{
-          fontSize: "0.6875rem",
+          fontSize: "0.75rem",
           letterSpacing: "0.1em",
           textTransform: "uppercase",
         }}
@@ -131,10 +151,6 @@ export default function AboutTerminal(): JSX.Element {
     </div>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────
-// Line renderer
-// ─────────────────────────────────────────────────────────────────────────
 
 function RenderedLine({ line }: { line: Line }): JSX.Element {
   if (line.kind === "divider") {
@@ -154,7 +170,7 @@ function RenderedLine({ line }: { line: Line }): JSX.Element {
     const isInternal = !line.external && line.href.startsWith("/");
     const content = (
       <span
-        className={`${toneClass} underline decoration-[var(--border)] hover:decoration-[var(--accent)] transition-colors`}
+        className={`${toneClass} underline decoration-[var(--border)] transition-colors hover:decoration-[var(--accent)]`}
       >
         {line.text}
       </span>

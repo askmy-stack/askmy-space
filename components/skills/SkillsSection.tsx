@@ -10,9 +10,36 @@ export default function SkillsSection(): JSX.Element {
       className="border-t border-[var(--border)] bg-[var(--surface)]"
     >
       <div className="container-editorial py-16 md:py-20">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
           <h2 className="t-display">Tools of the trade.</h2>
           <p className="t-label text-[var(--fg-muted)]">Core first. What I actually use.</p>
+        </div>
+
+        <div className="mb-10 flex flex-wrap gap-4 t-label">
+          <span className="inline-flex items-center gap-2">
+            <span
+              className="inline-block h-2 w-2 rounded-full"
+              style={{ backgroundColor: levelColors.core }}
+              aria-hidden="true"
+            />
+            Core
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              className="inline-block h-2 w-2 rounded-full"
+              style={{ backgroundColor: levelColors.production }}
+              aria-hidden="true"
+            />
+            Production
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              className="inline-block h-2 w-2 rounded-full"
+              style={{ backgroundColor: levelColors.research }}
+              aria-hidden="true"
+            />
+            Research
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--border)]">

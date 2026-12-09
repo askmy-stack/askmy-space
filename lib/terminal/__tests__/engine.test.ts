@@ -57,4 +57,16 @@ describe("terminal engine", () => {
     const lines = greet(ctx);
     expect(lines.some((l) => /help/i.test(l.text))).toBe(true);
   });
+
+  it("recommends Meridian for supply chain", () => {
+    const res = execute("recommend a project for supply chain", ctx);
+    const blob = res.lines.map((l) => l.text).join("\n");
+    expect(/Meridian/i.test(blob)).toBe(true);
+  });
+
+  it("recommends Meridian for fintech via risk alias", () => {
+    const res = execute("recommend a project for fintech", ctx);
+    const blob = res.lines.map((l) => l.text).join("\n");
+    expect(/Meridian/i.test(blob)).toBe(true);
+  });
 });

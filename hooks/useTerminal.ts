@@ -62,62 +62,69 @@ export function useTerminal() {
     incrementVisits();
   }, []);
 
+  const applyCommand = useCallback((prev: TerminalState, cmd: string): TerminalState => {
+    const hist = historyRef.current;
+    if (hist[hist.length - 1] !== cmd) {
+      hist.push(cmd);
+      if (hist.length > MAX_HISTORY) hist.shift();
+    }
+
+    const response = execute(cmd, prev.session);
+
+    if (response.scrollTo) {
+      const id = response.scrollTo;
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+      setLastSection(id);
+    }
+    if (response.captureName) {
+      setUserName(response.captureName);
+    }
+
+    const newEntry: Entry = {
+      id: nextIdRef.current++,
+      input: cmd,
+      lines: response.lines,
+    };
+
+    const nextEntries = response.clear ? [] : [...prev.entries, newEntry];
+    const nextSession: TerminalSession = {
+      ...prev.session,
+      userName: response.captureName ?? prev.session.userName,
+      lastSection: response.scrollTo ?? prev.session.lastSection,
+    };
+
+    return {
+      ...prev,
+      input: "",
+      historyIndex: -1,
+      entries: nextEntries,
+      session: nextSession,
+    };
+  }, []);
+
   const setInput = useCallback((value: string) => {
     setState((prev) => ({ ...prev, input: value, historyIndex: -1 }));
   }, []);
+
+  const runCommand = useCallback(
+    (raw: string) => {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      setState((prev) => applyCommand(prev, cmd));
+    },
+    [applyCommand],
+  );
 
   const submit = useCallback(() => {
     setState((prev) => {
       const cmd = prev.input.trim();
       if (!cmd) return prev;
-
-      // Add to command history (skip dupes)
-      const hist = historyRef.current;
-      if (hist[hist.length - 1] !== cmd) {
-        hist.push(cmd);
-        if (hist.length > MAX_HISTORY) hist.shift();
-      }
-
-      const response = execute(cmd, prev.session);
-
-      // Side effects
-      if (response.scrollTo) {
-        const id = response.scrollTo;
-        // Defer to next tick so terminal render completes first
-        setTimeout(() => {
-          const el = document.getElementById(id);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 50);
-        setLastSection(id);
-      }
-      if (response.captureName) {
-        setUserName(response.captureName);
-      }
-
-      const newEntry: Entry = {
-        id: nextIdRef.current++,
-        input: cmd,
-        lines: response.lines,
-      };
-
-      const nextEntries = response.clear ? [] : [...prev.entries, newEntry];
-
-      // Updated session reflects captured name and last section
-      const nextSession: TerminalSession = {
-        ...prev.session,
-        userName: response.captureName ?? prev.session.userName,
-        lastSection: response.scrollTo ?? prev.session.lastSection,
-      };
-
-      return {
-        ...prev,
-        input: "",
-        historyIndex: -1,
-        entries: nextEntries,
-        session: nextSession,
-      };
+      return applyCommand(prev, cmd);
     });
-  }, []);
+  }, [applyCommand]);
 
   const historyPrev = useCallback(() => {
     setState((prev) => {
@@ -153,6 +160,7 @@ export function useTerminal() {
     session: state.session,
     setInput,
     submit,
+    runCommand,
     historyPrev,
     historyNext,
   };

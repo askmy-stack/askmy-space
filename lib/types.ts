@@ -17,6 +17,10 @@ export interface Project {
   /** Hex accent color used for the row's hover hairline. */
   color: string;
   github?: string;
+  /** Optional live demo / deployed URL. */
+  demo?: string;
+  /** Shipping status pill on Featured Work rows. */
+  status?: "Live" | "Research" | "Building";
   /** Placeholder — replace with real image when available. */
   image?: string;
   /** Accent gradient for hero fallback. */

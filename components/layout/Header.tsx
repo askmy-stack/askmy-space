@@ -28,8 +28,11 @@ export default function Header(): JSX.Element {
     <>
       <header className="fixed top-3 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
         <div
-          className="pointer-events-auto flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)]/75 px-2.5 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.18)] backdrop-blur-xl"
-          style={{ WebkitBackdropFilter: "blur(20px) saturate(1.5)" }}
+          className="pointer-events-auto flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)]/95 px-2.5 py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+          style={{
+            WebkitBackdropFilter: "blur(20px) saturate(1.5)",
+            backgroundColor: "color-mix(in srgb, var(--bg) 92%, transparent)",
+          }}
         >
           <Link
             href="/"
